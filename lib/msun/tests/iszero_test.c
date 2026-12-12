@@ -49,6 +49,18 @@ ATF_TC_BODY(nonzero, tc)
 	TEST_ZERO(long double, LDBL_TRUE_MIN, 0);
 }
 
+/*
+ * Classification of a signaling NaN must not raise FE_INVALID when
+ * the argument is already in its semantic type.
+ */
+ATF_TC_WITHOUT_HEAD(signaling_nan);
+ATF_TC_BODY(signaling_nan, tc)
+{
+	TEST_ZERO(float, __builtin_nansf(""), 0);
+	TEST_ZERO(double, __builtin_nans(""), 0);
+	TEST_ZERO(long double, __builtin_nansl(""), 0);
+}
+
 ATF_TC_WITHOUT_HEAD(single_evaluation);
 ATF_TC_BODY(single_evaluation, tc)
 {
@@ -63,6 +75,7 @@ ATF_TP_ADD_TCS(tp)
 {
 	ATF_TP_ADD_TC(tp, zero);
 	ATF_TP_ADD_TC(tp, nonzero);
+	ATF_TP_ADD_TC(tp, signaling_nan);
 	ATF_TP_ADD_TC(tp, single_evaluation);
 
 	return (atf_no_error());
